@@ -6,7 +6,7 @@ import { handleExtraCommands, kirimStiker } from "./fitur_extra.mjs";
 const pendingSticker = {};
 import { cariQuran } from "./quran.mjs";
 import fs from "fs";
-import { loginWithPassword, loginWithAuthToken } from "@evex-dev/linejs";
+import { loginWithPassword, loginWithAuthToken, loginWithQR } from "@evex-dev/linejs";
 
 const SESSION_FILE = "./session.json";
 const CONFIG_FILE = "./admins.json";
@@ -59,18 +59,34 @@ if (fs.existsSync(SESSION_FILE)) {
   console.log("Login menggunakan sesi tersimpan!");
 } else {
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  console.log("\n=== LOGIN SELFBOT LINE ===");
-  const email = (await rl.question("Masukkan Email LINE: ")).trim();
-  const password = (await rl.question("Masukkan Password LINE: ")).trim();
-  rl.close();
-  client = await loginWithPassword(
-    {
-      email,
-      password,
-      onPincodeRequest(pin) { console.log("\n>>> MASUKKAN PIN INI DI APLIKASI LINE HP: " + pin + " <<<\n"); },
-    },
-    { device: "IOSIPAD", version: "15.1.0" }
-  );
+  console.log("\n=== PILIH CARA LOGIN SELFBOT ===");
+  console.log("1. Login pakai QR Code (Paling Mudah)");
+  console.log("2. Login pakai Email & Password");
+  const pilih = (await rl.question("Pilih (1 atau 2): ")).trim();
+
+  if (pilih === "2") {
+    const email = (await rl.question("Masukkan Email LINE: ")).trim();
+    const password = (await rl.question("Masukkan Password LINE: ")).trim();
+    rl.close();
+    client = await loginWithPassword(
+      {
+        email,
+        password,
+        onPincodeRequest(pin) { console.log("\n>>> MASUKKAN PIN INI DI APLIKASI LINE HP: " + pin + " <<<\n"); },
+      },
+      { device: "IOSIPAD", version: "15.1.0" }
+    );
+  } else {
+    rl.close();
+    console.log("\nMembuat link QR Code...");
+    client = await loginWithQR(
+      {
+        onReceiveQRUrl(url) { console.log("\n>>> BUKA LINK INI DI BROWSER & SCAN PAKAI LINE:\n" + url + "\n"); },
+        onPincodeRequest(pin) { console.log("\n>>> MASUKKAN PIN INI DI APLIKASI LINE HP: " + pin + " <<<\n"); },
+      },
+      { device: "IOSIPAD", version: "15.1.0" }
+    );
+  }
   fs.writeFileSync(SESSION_FILE, JSON.stringify({ authToken: client.authToken }));
 }
 
