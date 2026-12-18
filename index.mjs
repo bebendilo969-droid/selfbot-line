@@ -1,3 +1,4 @@
+import readline from "readline/promises";
 import { buatMenu } from "./menu_template.mjs";
 import { handleExtraCommands, kirimStiker } from "./fitur_extra.mjs";
 const pendingSticker = {};
@@ -55,11 +56,20 @@ if (fs.existsSync(SESSION_FILE)) {
   client = await loginWithAuthToken(saved.authToken, { device: "IOSIPAD", version: "15.1.0" });
   console.log("Login menggunakan sesi tersimpan!");
 } else {
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  console.log("\n=== LOGIN SELFBOT LINE ===");
+  const email = (await rl.question("Masukkan Email LINE: ")).trim();
+  const password = (await rl.question("Masukkan Password LINE: ")).trim();
+  rl.close();
   client = await loginWithPassword(
     {
-      email: "bebenbae526@gmail.com",
-      password: "Beben6969696969",
-      onPincodeRequest(pin) { console.log("\n>>> PIN LINE: " + pin + " <<<"); },
+      email,
+      password,
+      onPincodeRequest(pin) { console.log("\n>>> MASUKKAN PIN INI DI APLIKASI LINE HP: " + pin + " <<<\n"); },
+    },
+    { device: "IOSIPAD", version: "15.1.0" }
+  );
+},
     },
     { device: "IOSIPAD", version: "15.1.0" }
   );
