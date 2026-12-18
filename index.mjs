@@ -66,7 +66,10 @@ if (fs.existsSync(SESSION_FILE)) {
       email,
       password,
       onPincodeRequest(pin) { console.log("\n>>> MASUKKAN PIN INI DI APLIKASI LINE HP: " + pin + " <<<\n"); },
-      fs.writeFileSync(SESSION_FILE, JSON.stringify({ authToken: client.authToken }));
+    },
+    { device: "IOSIPAD", version: "15.1.0" }
+  );
+  fs.writeFileSync(SESSION_FILE, JSON.stringify({ authToken: client.authToken }));
 }
 
 const myProfile = client.base?.profile || (await client.base.talk.getProfile());
