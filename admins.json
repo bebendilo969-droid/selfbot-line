@@ -1,0 +1,28 @@
+{
+  "admins": [
+    "u72d431f63706c3e6ce2c6437a73de8d4",
+    "u8bb9a8aab085fbc1ba40111db8cdbf62"
+  ],
+  "adminOnly": false,
+  "fitur": {
+    "sider": true,
+    "cuaca": true,
+    "sholat": true,
+    "waktu": true,
+    "say": true,
+    "pp": true,
+    "smule": true,
+    "bola": true,
+    "quran": true,
+    "call": false,
+    "tag": true
+  },
+  "teksCall": "bentar ya mau pake celana dalam",
+  "teksTag": "okelahkalobegitu",
+  "teksFooter": "benz",
+  "protectRooms": {
+    "c52b0a8dfba04e9f4027d2e5e95a9ff81": true
+  },
+  "banList": [],
+  "teksSider": "hayo ngapain ngintip bisulan baru tau"
+}
