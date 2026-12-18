@@ -1,3 +1,5 @@
+process.on("uncaughtException", (err) => { console.log("[Auto-Reconnect] Koneksi timeout/error:", err.message); });
+process.on("unhandledRejection", (err) => { console.log("[Auto-Reconnect] Rejection:", err?.message || err); });
 import readline from "readline/promises";
 import { buatMenu } from "./menu_template.mjs";
 import { handleExtraCommands, kirimStiker } from "./fitur_extra.mjs";
