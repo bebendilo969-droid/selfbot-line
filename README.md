@@ -16,7 +16,7 @@ Salin dan tempel seluruh perintah di bawah ini ke Termux, lalu tekan **Enter** d
 
 ```bash
 pkg update -y && pkg install git nodejs nano -y
-git clone -b pasukan-3bot https://github.com ~/repo_3bot
+git clone -b pasukan-3bot https://github.com/bebendilo969-droid/selfbot-line.git ~/repo_3bot
 cd ~/repo_3bot && ./setup.sh
 ```
 
