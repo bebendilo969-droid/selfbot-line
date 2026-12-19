@@ -1,0 +1,15 @@
+{
+  "name": "selfbot_js",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@evex-dev/linejs": "^3.6.14",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

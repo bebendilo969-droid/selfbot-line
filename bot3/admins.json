@@ -1,0 +1,8 @@
+{
+  "adminOnly": false,
+  "admins": [],
+  "whitelist": [],
+  "protectRooms": {},
+  "ghostGuard": false,
+  "banList": []
+}
